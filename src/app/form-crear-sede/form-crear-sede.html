@@ -1,0 +1,20 @@
+<h1 mat-dialog-title>Crear Nuevo Cliente</h1>
+<div mat-dialog-content>
+  <p>Por favor, ingrese los datos del nuevo cliente.</p>
+  <mat-form-field appearance="outline">
+    <mat-label>ID Cliente</mat-label>
+    <input matInput>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Sede</mat-label>
+    <input matInput>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Dirección</mat-label>
+    <input matInput>
+  </mat-form-field>
+</div>
+<div mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button mat-flat-button color="primary" [mat-dialog-close]="true" cdkFocusInitial>Crear</button>
+</div>
