@@ -1,6 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { FormCrearSede } from '../form-crear-sede/form-crear-sede';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { HttpClient } from '@angular/common/http';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-sede-interface',
@@ -8,18 +12,36 @@ import { FormCrearSede } from '../form-crear-sede/form-crear-sede';
   templateUrl: './sede-interface.html',
   styleUrl: './sede-interface.css'
 })
-export class SedeInterface {
+export class SedeInterface implements OnInit{
 
-      displayedColumns: string[] = ['Cliente','Sede', 'Direccion'];
+  public sedes: any;
+  public sedesDataSource: any;
+  displayedColumns: string[] = ['sede', 'direccion', 'id_cliente'];
 
-  dataSource = [
-    { Cliente: 'Cliente1', Sede: 'Sede1', Direccion: 'Calle1'},
-    { Cliente: 'Cliente2', Sede: 'Sede2', Direccion: 'Calle2'}
-  
-  ];
+ /**
+   * Decorador que permite acceder a un componente del DOM
+   */
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(public dialog: MatDialog) {}
-
+  constructor(
+    private http: HttpClient, 
+    public dialog: MatDialog
+  ) {}
+  ngOnInit(): void {
+    this.http.get("http://localhost:8080/api/sede-cliente/list-sede").subscribe({
+      next: data =>{
+        this.sedes = data;
+        this.sedesDataSource = new MatTableDataSource(this.sedes);
+        this.sedesDataSource.paginator = this.paginator;
+        this.sedesDataSource.sort = this.sort;
+      },
+      error: err => {
+        console.log(err);
+      }
+      
+    });
+  }
   
   openCreateSede(): void {
     

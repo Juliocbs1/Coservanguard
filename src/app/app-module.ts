@@ -21,6 +21,7 @@ import { HttpClientModule } from '@angular/common/http';
 import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSortModule} from '@angular/material/sort';
 import { MatPaginator } from '@angular/material/paginator';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -47,7 +48,8 @@ import { MatPaginator } from '@angular/material/paginator';
     HttpClientModule,
     MatPaginatorModule,
     MatSortModule,
-    MatPaginator
+    MatPaginator,
+    ReactiveFormsModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners()
