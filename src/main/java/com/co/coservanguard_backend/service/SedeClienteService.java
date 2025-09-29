@@ -1,7 +1,7 @@
 package com.co.coservanguard_backend.service;
 
 
-import com.co.coservanguard_backend.dto.ClienteDTO;
+
 import com.co.coservanguard_backend.dto.SedeClienteDTO;
 import com.co.coservanguard_backend.entity.Cliente;
 import com.co.coservanguard_backend.entity.SedeCliente;
@@ -10,6 +10,8 @@ import com.co.coservanguard_backend.repository.ClienteRepository;
 import com.co.coservanguard_backend.repository.SedeClienteRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.NoSuchElementException;
 
 @Service
@@ -39,5 +41,15 @@ public class SedeClienteService implements SedeClienteInterface {
 
         return new SedeClienteDTO(save.getSede(), save.getDireccion(), save.getId_cliente().getId_cliente());
 
+    }
+
+    @Override
+    public List<SedeClienteDTO> listarSedeCliente() {
+        List<SedeCliente> sedeCliente = sedeClienteRepository.findAll();
+        List<SedeClienteDTO> sedeClienteDTO = new ArrayList<>();
+        for (SedeCliente sedeCliente1 : sedeCliente) {
+            sedeClienteDTO.add(new SedeClienteDTO(sedeCliente1.getSede(), sedeCliente1.getDireccion(), sedeCliente1.getId_cliente().getId_cliente()));
+        }
+        return sedeClienteDTO;
     }
 }

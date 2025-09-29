@@ -10,7 +10,6 @@ public class SedeClienteDTO {
 
     private Integer  id_cliente;
 
-    public SedeClienteDTO() {}
 
     public SedeClienteDTO(String sede, String direccion, Integer id_cliente) {
         this.sede = sede;
@@ -22,23 +21,16 @@ public class SedeClienteDTO {
         return sede;
     }
 
-    public void setSede(String sede) {
-        this.sede = sede;
-    }
+
 
     public String getDireccion() {
         return direccion;
     }
 
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
-    }
 
     public Integer getId_cliente() {
         return id_cliente;
     }
 
-    public void setId_cliente(Integer id_cliente) {
-        this.id_cliente = id_cliente;
-    }
+
 }

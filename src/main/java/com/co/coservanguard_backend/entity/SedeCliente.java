@@ -24,19 +24,8 @@ public class SedeCliente {
     private Cliente id_cliente;
 
     public SedeCliente() {}
-    public SedeCliente( String sede, String direccion, Cliente cliente) {
-        this.sede = sede;
-        this.direccion = direccion;
-        this.id_cliente = cliente;
-    }
 
-    public Integer getId_sede() {
-        return id_sede;
-    }
 
-    public void setId_sede(Integer id_sede) {
-        this.id_sede = id_sede;
-    }
 
     public @NotBlank String getSede() {
         return sede;

@@ -35,21 +35,12 @@ public class Cliente {
 
 	}
 
-	public Cliente( String nombre, Integer nit, String telefono, String email) {
-
-		this.nombre = nombre;
-		this.nit = nit;
-		this.telefono = telefono;
-		this.email = email;
-	}
 
 	public Integer getId_cliente() {
 		return id_cliente;
 	}
 
-	public void setId_cliente(Integer id_cliente) {
-		this.id_cliente = id_cliente;
-	}
+
 
 	public @NotBlank String getNombre() {
 		return nombre;
