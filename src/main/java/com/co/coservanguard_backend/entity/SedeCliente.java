@@ -25,7 +25,9 @@ public class SedeCliente {
 
     public SedeCliente() {}
 
-
+    public Integer getId_sede() {
+        return id_sede;
+    }
 
     public @NotBlank String getSede() {
         return sede;
