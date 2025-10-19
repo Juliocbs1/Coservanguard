@@ -31,7 +31,7 @@ public class CargoService implements CargoServiceInterface {
         List<Cargo> cargos = cargoRepository.findAll();
         List<CargoDTO> cargoDTOs = new ArrayList<>();
         for (Cargo cargo : cargos) {
-            cargoDTOs.add(new CargoDTO(cargo.getNombre_cargo()));
+            cargoDTOs.add(new CargoDTO(cargo.getId_cargo(),cargo.getNombre_cargo()));
         }
 
         return cargoDTOs;

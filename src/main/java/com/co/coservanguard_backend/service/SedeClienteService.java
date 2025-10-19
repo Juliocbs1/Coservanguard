@@ -48,7 +48,7 @@ public class SedeClienteService implements SedeClienteInterface {
         List<SedeCliente> sedeCliente = sedeClienteRepository.findAll();
         List<SedeClienteDTO> sedeClienteDTO = new ArrayList<>();
         for (SedeCliente sedeCliente1 : sedeCliente) {
-            sedeClienteDTO.add(new SedeClienteDTO(sedeCliente1.getSede(), sedeCliente1.getDireccion(), sedeCliente1.getId_cliente().getId_cliente()));
+            sedeClienteDTO.add(new SedeClienteDTO(sedeCliente1.getId_sede(),sedeCliente1.getSede(), sedeCliente1.getDireccion(), sedeCliente1.getId_cliente().getId_cliente()));
         }
         return sedeClienteDTO;
     }

@@ -23,9 +23,6 @@ public class Puesto {
     public Puesto() {}
 
 
-
-
-
     public @NotBlank String getPuesto() {
         return puesto;
     }
@@ -40,5 +37,13 @@ public class Puesto {
 
     public void setId_sede(SedeCliente id_sede) {
         this.id_sede = id_sede;
+    }
+
+    public Integer getId_puesto() {
+        return id_puesto;
+    }
+
+    public void setId_puesto(Integer id_puesto) {
+        this.id_puesto = id_puesto;
     }
 }

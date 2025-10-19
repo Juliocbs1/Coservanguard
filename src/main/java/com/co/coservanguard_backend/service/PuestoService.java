@@ -43,7 +43,7 @@ public class PuestoService implements PuestoServiceInterface {
         List<Puesto> puestos = puestoRepository.findAll();
         List<PuestoDTO> puestoDTOs = new ArrayList<>();
         for (Puesto p : puestos) {
-            puestoDTOs.add(new PuestoDTO(p.getPuesto(), p.getId_sede().getId_sede()));
+            puestoDTOs.add(new PuestoDTO(p.getId_puesto(),p.getPuesto(),p.getId_sede().getId_sede()));
         }
 
         return puestoDTOs;
