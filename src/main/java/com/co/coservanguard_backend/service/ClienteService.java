@@ -40,7 +40,7 @@ public class ClienteService implements ClienteServiceInterface {
         List<Cliente> clientes = clienteRepository.findAll();
         List<ClienteDTO> clienteDTOs = new ArrayList<>();
         for (Cliente cliente : clientes) {
-            clienteDTOs.add(new ClienteDTO(cliente.getNombre(), cliente.getNit(), cliente.getTelefono(), cliente.getEmail()));
+            clienteDTOs.add(new ClienteDTO(cliente.getId_cliente(), cliente.getNombre(), cliente.getNit(), cliente.getTelefono(), cliente.getEmail()));
         }
         return clienteDTOs ;
     }
