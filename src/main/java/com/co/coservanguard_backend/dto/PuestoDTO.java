@@ -10,6 +10,8 @@ public class PuestoDTO {
 
     private Integer id_sede;
 
+    public PuestoDTO() {}
+
     public PuestoDTO(String puesto, Integer id_sede) {
         this.puesto = puesto;
         this.id_sede = id_sede;

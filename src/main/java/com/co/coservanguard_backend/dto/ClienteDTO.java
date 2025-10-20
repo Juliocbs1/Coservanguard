@@ -14,6 +14,7 @@ public class ClienteDTO {
 
     private String email;
 
+    public ClienteDTO() {}
 
     public ClienteDTO(Integer id, String nombre, Integer nit, String telefono, String email) {
         this.id = id;

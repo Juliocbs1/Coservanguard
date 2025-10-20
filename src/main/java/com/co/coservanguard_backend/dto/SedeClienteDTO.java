@@ -12,6 +12,8 @@ public class SedeClienteDTO {
 
     private Integer  id_cliente;
 
+    public SedeClienteDTO() {}
+
     public SedeClienteDTO(Integer id, String sede, String direccion, Integer id_cliente) {
         this.id = id;
         this.sede = sede;
