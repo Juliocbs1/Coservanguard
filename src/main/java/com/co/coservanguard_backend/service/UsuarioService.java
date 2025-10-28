@@ -55,4 +55,9 @@ public class UsuarioService implements UsuarioServiceInterface {
         }
         return usuarioDTOs;
     }
+
+    public Usuario findByCedula(String cedula){
+        Usuario usuario = usuarioRepository.findByCedula(cedula);
+        return usuario;
+    }
 }

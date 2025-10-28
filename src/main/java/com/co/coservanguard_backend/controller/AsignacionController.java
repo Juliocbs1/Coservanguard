@@ -1,7 +1,6 @@
 package com.co.coservanguard_backend.controller;
 
 import com.co.coservanguard_backend.dto.AsignacionDTO;
-import com.co.coservanguard_backend.dto.CargoDTO;
 import com.co.coservanguard_backend.service.AsignacionService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

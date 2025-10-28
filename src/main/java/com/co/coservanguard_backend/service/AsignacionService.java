@@ -1,8 +1,7 @@
 package com.co.coservanguard_backend.service;
 
 import com.co.coservanguard_backend.dto.AsignacionDTO;
-import com.co.coservanguard_backend.dto.CargoDTO;
-import com.co.coservanguard_backend.dto.UsuarioDTO;
+
 import com.co.coservanguard_backend.entity.*;
 import com.co.coservanguard_backend.interfaces.services.AsignacionServiceInterface;
 import com.co.coservanguard_backend.repository.AsignacionRepository;
@@ -34,15 +33,15 @@ public class AsignacionService implements AsignacionServiceInterface {
     @Override
     public AsignacionDTO crearAsignacion(AsignacionDTO asignacionDTO) {
         Asignacion asignacion = new Asignacion();
-        Puesto puesto = puestoRepository.findById(asignacionDTO.getIdPuesto())
+        Puesto puesto = puestoRepository.findById(asignacionDTO.getId_puesto())
                 .orElseThrow(() -> new NoSuchElementException("Puesto no encontrado"));
-        asignacion.setPuesto(puesto);
-        Usuario usuario = usuarioRepository.findById(asignacionDTO.getIdUser())
+        asignacion.setId_puesto(puesto);
+        Usuario usuario = usuarioRepository.findById(asignacionDTO.getId_user())
                 .orElseThrow(() -> new NoSuchElementException("Usuario no encontrado"));
-        asignacion.setUsuario(usuario);
+        asignacion.setId_user(usuario);
         Asignacion asignacion1 = asignacionRepository.save(asignacion);
 
-        return new AsignacionDTO(asignacion1.getUsuario().getId_user(),asignacion1.getPuesto().getId_puesto());
+        return new AsignacionDTO(asignacion1.getId_user().getId_user(),asignacion1.getId_puesto().getId_puesto());
     }
 
     @Override
@@ -50,8 +49,13 @@ public class AsignacionService implements AsignacionServiceInterface {
         List<Asignacion> asignacion = asignacionRepository.findAll();
         List<AsignacionDTO> asignacionDTOS = new ArrayList<>();
         for (Asignacion asignacion1 : asignacion) {
-            asignacionDTOS.add(new AsignacionDTO(asignacion1.getId_asignacion(),asignacion1.getUsuario().getId_user(),asignacion1.getPuesto().getId_puesto()));
+            asignacionDTOS.add(new AsignacionDTO(asignacion1.getId_asignacion(),asignacion1.getId_user().getId_user(),asignacion1.getId_puesto().getId_puesto()));
         }
         return asignacionDTOS;
+    }
+
+    public Asignacion findByUsuarioIdUserAndPuestoIdPuesto(Integer usuarioId, Integer puestoId){
+        Asignacion asignacion = asignacionRepository.findByUsuarioAndPuesto(usuarioId,puestoId);
+        return asignacion;
     }
 }

@@ -14,11 +14,11 @@ public class Asignacion {
     // Relación con Usuario
     @ManyToOne
     @JoinColumn(name = "id_user", nullable = false)
-    private Usuario usuario;
+    private Usuario id_user;
 
     @ManyToOne
     @JoinColumn(name = "id_puesto", nullable = false)
-    private Puesto puesto;
+    private Puesto id_puesto;
 
     public Asignacion() {}
 
@@ -30,19 +30,19 @@ public class Asignacion {
         this.id_asignacion = id_asignacion;
     }
 
-    public Usuario getUsuario() {
-        return usuario;
+    public Usuario getId_user() {
+        return id_user;
     }
 
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
+    public void setId_user(Usuario id_user) {
+        this.id_user = id_user;
     }
 
-    public Puesto getPuesto() {
-        return puesto;
+    public Puesto getId_puesto() {
+        return id_puesto;
     }
 
-    public void setPuesto(Puesto puesto) {
-        this.puesto = puesto;
+    public void setId_puesto(Puesto id_puesto) {
+        this.id_puesto = id_puesto;
     }
 }
